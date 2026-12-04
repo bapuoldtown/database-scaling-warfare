@@ -1,0 +1,54 @@
+# Database Scaling Warfare
+
+**Learn database engineering and distributed systems through reproducible experiments, failure injection, and evidence-backed architectural decisions.**
+
+## Mission
+
+Start with a single PostgreSQL instance, understand its behavior, then evolve designs through read scaling, write scaling, concurrency control, sharding, replication, consensus, distributed transactions, and recovery.
+
+**Learning contract:** A topic is not marked *experimentally complete* until its commands, actual observations, evidence, explanation, limitations, and interview tradeoffs are recorded. Expected results are not evidence.
+
+## Curriculum
+
+| Mission | Subject | Status |
+| --- | --- | --- |
+| 01 | Single-node internals: buffer cache, WAL, checkpoints, storage | In progress |
+| 02 | Concurrency: MVCC, isolation, locks, SSI, deadlocks | Planned |
+| 03 | Read scaling: indexes, replicas, caching, hot keys | Planned |
+| 04 | Write scaling: batching, WAL, hotspots, partitions | Planned |
+| 05 | Data placement: sharding, hashing, online migration | Planned |
+| 06 | Replication and consistency: quorums, CAP, PACELC | Planned |
+| 07 | Consensus: Raft, Paxos, leader election | Planned |
+| 08 | Time, ordering and causality | Planned |
+| 09 | Distributed leases, locks, and fencing | Planned |
+| 10 | Distributed transactions: 2PC, Saga, outbox | Planned |
+| 11 | Failure detection, gossip, anti-entropy and repair | Planned |
+| 12 | Production-scale and multi-region architecture | Planned |
+
+## Working method
+
+1. State the problem and hypothesis.
+2. Run the lab on a **local** database or an explicit educational simulator.
+3. Preserve commands, environment, output, timestamps, and failure evidence.
+4. Explain the observed behavior and what the experiment **does not** prove.
+5. Record alternatives, correctness assumptions, and production tradeoffs.
+6. Answer interview checkpoints.
+7. Commit incremental notes to this repository.
+
+## Lab starting point
+
+See [Mission 01](missions/01-single-node/README.md). The environment values are user-reported output from a prior local session; subsequent results will be added only when actually observed.
+
+## Suggested local setup (PowerShell)
+
+```powershell
+git clone https://github.com/bapuoldtown/database-scaling-warfare.git
+cd database-scaling-warfare
+git status
+docker ps --filter name=mbr-pg-durable
+docker exec -it mbr-pg-durable psql -U postgres -d postgres
+```
+
+In psql, use `\pset pager off` and start the isolated lab with the commands in Mission 01.
+
+> **Safety:** Never commit passwords, connection strings with credentials, environment secrets, private customer data, or internal infrastructure identifiers. Use synthetic accounts and balances.
