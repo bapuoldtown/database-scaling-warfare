@@ -1,19 +1,19 @@
 # Caching visual handbook
 
 ## Patterns
-![Five caching patterns](https://raw.githubusercontent.com/bapuoldtown/database-scaling-warfare/main/missions/03-read-scaling/assets/cache-patterns.svg)
+![Five caching patterns](assets/cache-patterns.png)
 
 [Open original image](https://raw.githubusercontent.com/bapuoldtown/database-scaling-warfare/main/missions/03-read-scaling/assets/cache-patterns.svg)
 
 Cache-aside: application loads on miss. Read-through: loader abstraction loads on miss. Write-through: acknowledge after required database and cache writes, with explicit failure handling. Write-behind: acknowledge before database persistence only when the acceptance durability matches requirements. Write-around: database write and invalidate, load on subsequent read.
 
 ## Failure scenarios
-![Six cache failures](https://raw.githubusercontent.com/bapuoldtown/database-scaling-warfare/main/missions/03-read-scaling/assets/cache-failures.svg)
+![Six cache failures](assets/cache-failures.png)
 
 [Open original image](https://raw.githubusercontent.com/bapuoldtown/database-scaling-warfare/main/missions/03-read-scaling/assets/cache-failures.svg)
 
 ## Cold-to-hot key lifecycle
-![Stampede and hot key](https://raw.githubusercontent.com/bapuoldtown/database-scaling-warfare/main/missions/03-read-scaling/assets/stampede-hot-key.svg)
+![Stampede and hot key](assets/stampede-hot-key.png)
 
 [Open original image](https://raw.githubusercontent.com/bapuoldtown/database-scaling-warfare/main/missions/03-read-scaling/assets/stampede-hot-key.svg)
 
