@@ -28,3 +28,9 @@ Observed 9.34x TPS and 89.29% lower average latency. Consistent with reduced row
 
 ## Final correctness validation
 Observed SELECT counter FROM hot_counter: 3520 (3.314 ms). Observed SELECT SUM(counter) FROM striped_counter: 32583 (3.403 ms). Both match corresponding successful transaction counts exactly. Aggregate correctness validated for this run; no crash/retry or per-request idempotency validation. Strategy complete at interview depth.
+
+## Visual explanation
+
+![Hot row versus striped counters](../assets/striped-counters.svg)
+
+The 20 buckets are PostgreSQL rows, not database shards. The pgbench random variable implements request routing; in production a backend service or database function can select a bucket. Atomic UPDATE increments the selected row, and SUM reads the aggregate in one statement snapshot. Random selection reduces but does not eliminate collisions.
