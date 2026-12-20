@@ -25,3 +25,6 @@ Run each using `docker exec mbr-pg-durable pgbench -U postgres -d database_warfa
 | Initial connection ms | 265.828 | 271.927 |
 
 Observed 9.34x TPS and 89.29% lower average latency. Consistent with reduced row contention, not directly measured lock waits. Short sequential closed-loop runs, one generator thread, no repeats, p99 or resource metrics. Counter totals not yet supplied; pgbench success alone does not prove rows were updated. Validate `SELECT counter FROM hot_counter; SELECT SUM(counter) FROM striped_counter;` expecting 3520 and 32583 if initialized at zero with no other writers. Bucket count 20 illustrative, not optimized. Reads require aggregation; skew, shared heap pages and WAL remain bottlenecks. For exact bounded inventory use allocated per-bucket quotas with atomic conditional decrement and safe rebalancing.
+
+## Final correctness validation
+Observed SELECT counter FROM hot_counter: 3520 (3.314 ms). Observed SELECT SUM(counter) FROM striped_counter: 32583 (3.403 ms). Both match corresponding successful transaction counts exactly. Aggregate correctness validated for this run; no crash/retry or per-request idempotency validation. Strategy complete at interview depth.
