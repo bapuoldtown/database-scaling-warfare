@@ -13,3 +13,14 @@ Workload: `INSERT INTO concurrency_lab (driver_id, latitude, longitude) VALUES (
 |50|50161|0|5246.524195|9.280|3.944|492.303|
 
 Total successful transactions 90843. Throughput at 50 clients is 22.42x the single-client run, average latency 2.17x. No saturation demonstrated within tested range. Overlapping work and group commit are plausible contributors, not measured attribution. Sequential short closed-loop runs, growing table, varying cache/checkpoint state, one load-generator thread, no p99 or resource utilization measurements; cannot establish sustainable capacity or optimal pool size. Initial connection time is aggregate setup, not per-connection latency. Pooling itself not tested yet. Next compare persistent vs reconnect-per-transaction at fixed concurrency, then bounded application pool.
+
+## Connection reuse experiment
+
+Same script, 10 clients, one thread, 10 seconds, pgbench 17.11. Reconnect run uses -C; persistent run omits -C.
+
+| Mode | Successful | Failed | TPS | Average latency ms | Connection timing |
+|---|---:|---:|---:|---:|---|
+| Reconnect per transaction | 1422 | 0 | 142.053585 | 70.396 | Average connection 6.862 ms |
+| Persistent | 11042 | 0 | 1107.865373 | 9.026 | Initial aggregate connection 52.216 ms |
+
+Observed 7.80x TPS and 87.18% lower average latency with persistent connections. Reconnect TPS includes reconnection time; persistent TPS excludes initial connection time. Connection timing metrics differ in scope. Connection churn may create additional contention; individual costs not isolated. Short sequential local runs, no repetitions, p99, resource metrics or actual application pool yet. Next demonstrate a bounded Python psycopg pool. No optimal concurrency limit established.
