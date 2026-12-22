@@ -1,0 +1,38 @@
+# Disposable local databases; no production credentials or public ports.
+x-postgres: &postgres
+  image: postgres:17
+  environment:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: ${LAB_POSTGRES_PASSWORD:-warfare_lab}
+    POSTGRES_DB: gps
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres -d gps"]
+    interval: 2s
+    timeout: 3s
+    retries: 15
+services:
+  shard0:
+    <<: *postgres
+    container_name: warfare-shard-0
+    ports: ["127.0.0.1:5601:5432"]
+    volumes: ["shard0-data:/var/lib/postgresql/data", "./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+  shard1:
+    <<: *postgres
+    container_name: warfare-shard-1
+    ports: ["127.0.0.1:5602:5432"]
+    volumes: ["shard1-data:/var/lib/postgresql/data", "./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+  shard2:
+    <<: *postgres
+    container_name: warfare-shard-2
+    ports: ["127.0.0.1:5603:5432"]
+    volumes: ["shard2-data:/var/lib/postgresql/data", "./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+  shard3:
+    <<: *postgres
+    container_name: warfare-shard-3
+    ports: ["127.0.0.1:5604:5432"]
+    volumes: ["shard3-data:/var/lib/postgresql/data", "./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+volumes:
+  shard0-data:
+  shard1-data:
+  shard2-data:
+  shard3-data:

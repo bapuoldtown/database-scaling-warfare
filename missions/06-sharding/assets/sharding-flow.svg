@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 590" role="img" aria-labelledby="title desc">
+  <title id="title">Add a fourth shard without moving every driver</title>
+  <desc id="desc">Three databases hold 3041, 3379 and 3580 records. Copy 590, 716 and 1000 records to shard 3, validate, cut over, and delete the obsolete copies. Final counts 2451, 2663, 2580 and 2306.</desc>
+  <rect width="920" height="590" rx="20" fill="#f6fafc"/>
+  <g font-family="Arial, sans-serif" fill="#17324d">
+    <text x="32" y="40" font-size="25" font-weight="bold">Adding capacity: routing is not migration</text>
+    <text x="32" y="67" font-size="15" fill="#52667a">10,000 GPS events · SHA-256 ring · 100 virtual nodes per physical database</text>
+    <text x="32" y="109" font-size="17" font-weight="bold">1. Original placement</text>
+    <g fill="#e2edff" stroke="#86a9d8" stroke-width="1.5">
+      <rect x="32" y="125" width="204" height="78" rx="12"/>
+      <rect x="250" y="125" width="204" height="78" rx="12"/>
+      <rect x="468" y="125" width="204" height="78" rx="12"/>
+    </g>
+    <rect x="686" y="125" width="202" height="78" rx="12" fill="#fff" stroke="#90a4b7" stroke-dasharray="5 5"/>
+    <g font-size="15" text-anchor="middle">
+      <text x="134" y="151">Shard 0</text><text x="352" y="151">Shard 1</text><text x="570" y="151">Shard 2</text><text x="787" y="151">New shard 3</text>
+    </g>
+    <g font-size="25" font-weight="bold" text-anchor="middle">
+      <text x="134" y="182">3,041</text><text x="352" y="182">3,379</text><text x="570" y="182">3,580</text><text x="787" y="182">0</text>
+    </g>
+    <g stroke="#16836b" stroke-width="2.5" fill="none">
+      <path d="M134 205 V260 H787 V276"/><path d="M352 205 V260"/><path d="M570 205 V260"/>
+    </g>
+    <path d="M780 270 L787 280 L794 270" fill="none" stroke="#16836b" stroke-width="2.5"/>
+    <g fill="#f6fafc" stroke="#8ac5b7">
+      <rect x="79" y="250" width="110" height="26" rx="8"/><rect x="297" y="250" width="110" height="26" rx="8"/><rect x="515" y="250" width="110" height="26" rx="8"/>
+    </g>
+    <g font-size="14" text-anchor="middle" fill="#126550"><text x="134" y="268">590 copied</text><text x="352" y="268">716 copied</text><text x="570" y="268">1,000 copied</text></g>
+    <rect x="686" y="282" width="202" height="49" rx="10" fill="#d8f4e8" stroke="#68b49d"/>
+    <text x="787" y="312" text-anchor="middle" font-size="19" font-weight="bold" fill="#126550">2,306 verified</text>
+    <text x="32" y="309" font-size="14" fill="#52667a">2. Copy changed owners; keep originals until verified.</text>
+    <text x="32" y="365" font-size="17" font-weight="bold">3. Cut over routing, remove obsolete copies, verify all rows</text>
+    <g fill="#d8f4e8" stroke="#68b49d" stroke-width="1.5">
+      <rect x="32" y="382" width="204" height="74" rx="12"/><rect x="250" y="382" width="204" height="74" rx="12"/><rect x="468" y="382" width="204" height="74" rx="12"/><rect x="686" y="382" width="202" height="74" rx="12"/>
+    </g>
+    <g font-size="15" text-anchor="middle"><text x="134" y="407">Shard 0</text><text x="352" y="407">Shard 1</text><text x="570" y="407">Shard 2</text><text x="787" y="407">Shard 3</text></g>
+    <g font-size="24" font-weight="bold" text-anchor="middle"><text x="134" y="438">2,451</text><text x="352" y="438">2,663</text><text x="570" y="438">2,580</text><text x="787" y="438">2,306</text></g>
+    <rect x="32" y="480" width="856" height="76" rx="12" fill="#fff" stroke="#cedce6"/>
+    <text x="50" y="507" font-size="17" font-weight="bold" fill="#126550">10,000 unique · 0 missing · 0 duplicate · 0 misplaced</text>
+    <text x="50" y="535" font-size="15">Mod 3 → 4: 74.99% moved. Consistent hashing + 100 vnodes: 23.06% moved.</text>
+    <text x="32" y="577" font-size="12" fill="#52667a">Observed lab counts · Offline migration, writers paused · Not a live cutover protocol</text>
+  </g>
+</svg>
