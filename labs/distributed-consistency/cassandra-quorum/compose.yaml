@@ -1,0 +1,32 @@
+name: warfare-cassandra-quorum
+
+x-cassandra-env: &cassandra-env
+  CASSANDRA_CLUSTER_NAME: WarfareQuorumLab
+  CASSANDRA_SEEDS: cass-a
+  CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+  CASSANDRA_DC: dc1
+  CASSANDRA_RACK: rack1
+  CASSANDRA_NUM_TOKENS: 16
+  MAX_HEAP_SIZE: 768M
+
+services:
+  cass-a:
+    image: cassandra:5.0
+    environment: *cassandra-env
+    volumes:
+      - cass-a-data:/var/lib/cassandra
+  cass-b:
+    image: cassandra:5.0
+    environment: *cassandra-env
+    volumes:
+      - cass-b-data:/var/lib/cassandra
+  cass-c:
+    image: cassandra:5.0
+    environment: *cassandra-env
+    volumes:
+      - cass-c-data:/var/lib/cassandra
+
+volumes:
+  cass-a-data:
+  cass-b-data:
+  cass-c-data:
