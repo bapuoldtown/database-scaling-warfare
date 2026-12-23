@@ -28,6 +28,8 @@ Sharding distributes ownership; replication provides redundant copies. Multiple 
 
 - [Leaderless quorum, hinted handoff, repair, conflict resolution and session guarantees](supplement-leaderless-repair-conflicts.md) — conceptual examples and interview checkpoints; no new observed benchmark.
 
+- [Cassandra quorum and replica repair lab](../../labs/distributed-consistency/cassandra-quorum/README.md) — new reproducible three-node exercise; learner execution and evidence pending.
+
 ## Actual experiments
 
 - [Sync vs async acknowledgement and standby outage](evidence/01-sync-async-replication.md): synchronous INSERT waited while standby was unavailable and succeeded after restoration, per learner report. Async insertion output and SyncRep wait-event output were not supplied.
