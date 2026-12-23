@@ -24,6 +24,10 @@ Sharding distributes ownership; replication provides redundant copies. Multiple 
 | Read-your-writes | A session sees its own completed writes or later versions | Session-aware routing or stronger replication |
 | Monotonic reads | A session does not move backward to an older observed version | Track an appropriate observed-version watermark |
 
+## Supplement: leaderless replication and repair
+
+- [Leaderless quorum, hinted handoff, repair, conflict resolution and session guarantees](supplement-leaderless-repair-conflicts.md) — conceptual examples and interview checkpoints; no new observed benchmark.
+
 ## Actual experiments
 
 - [Sync vs async acknowledgement and standby outage](evidence/01-sync-async-replication.md): synchronous INSERT waited while standby was unavailable and succeeded after restoration, per learner report. Async insertion output and SyncRep wait-event output were not supplied.
