@@ -7,6 +7,59 @@ A customer updates their city, receives acknowledgement and immediately reads th
 
 ![LSN-aware routing flow](../../../missions/07-replication-consistency/assets/lsn-routing-flow.svg)
 
+## Two SQL functions to remember — primary FLUSH, standby REPLAY
+
+**Problem:** after a customer changes their city, which WAL position should the application record, and how does it choose a replica that can return the updated city?
+
+### Step 1 — write and capture the required LSN on the primary
+
+Run on `pg-lab-primary` (assuming the lab table and customer row already exist):
+
+```sql
+BEGIN;
+SET LOCAL synchronous_commit = on;
+UPDATE customer_profile SET city = 'Bengaluru' WHERE id = 1;
+COMMIT;
+
+SELECT pg_current_wal_flush_lsn() AS required_lsn;
+```
+
+Call the function **after COMMIT succeeds**, with local WAL durability enabled (`fsync=on`). It reports the primary's durable WAL position, which is at or beyond this transaction's commit record. It is a conservative watermark, not necessarily the exact commit LSN: concurrent transactions can advance it too.
+
+In our real experiment the watermark was `0/50C3D50`. The application retains it with the consistency-sensitive session/request context.
+
+### Step 2 — before reading, check the chosen standby
+
+Run on `pg-lab-standby`:
+
+```sql
+SELECT pg_last_wal_replay_lsn() AS replayed_lsn;
+
+SELECT COALESCE(
+    pg_last_wal_replay_lsn() >= '0/50C3D50'::pg_lsn,
+    false
+) AS replica_eligible;
+```
+
+The literal is our recorded example; in an application, bind the actual stored watermark as a query parameter. Replay means the standby has applied WAL, not merely received or flushed it. A NULL result is treated as ineligible.
+
+| Observed stage | Required LSN | Replayed LSN | Eligible? | Read from | City |
+|---|---|---|---|---|---|
+| Replay paused | `0/50C3D50` | `0/50C3CD8` | False | Primary | Bengaluru |
+| Replay caught up | `0/50C3D50` | `0/50C3D50` | True | Standby | Bengaluru |
+
+### Step 3 — route the SELECT
+
+```sql
+SELECT city FROM customer_profile WHERE id = 1;
+```
+
+Execute on the eligible standby (the same server that passed the check, using a fresh query snapshot), or on the current valid primary if the standby is behind or unavailable. This assumes the acknowledged write still exists and the nodes share compatible WAL history; LSN comparison alone cannot guarantee correctness across failover or data loss.
+
+**Memory trick:** FLUSH after writing on primary; REPLAY before reading on replica. The resulting guarantee is read-your-writes for this request/session, not global linearizability.
+
+Reference: [PostgreSQL 16 — WAL and recovery functions](https://www.postgresql.org/docs/16/functions-admin.html). For the real run, see the evidence linked below.
+
 ## Run
 Prerequisites: existing disposable PostgreSQL containers `pg-lab-primary` and `pg-lab-standby` on the same replication timeline, Docker, Python 3.10+ (uv optional), connected streaming standby, normal WAL replay. Uses Python standard library and docker exec psql; no new package or password needed. **Only run against your isolated lab:** this resets customer_profile id=1 and briefly pauses standby replay.
 
