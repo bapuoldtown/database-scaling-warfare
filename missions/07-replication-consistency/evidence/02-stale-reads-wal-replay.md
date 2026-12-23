@@ -26,9 +26,11 @@ docker exec pg-lab-primary psql -U postgres -c "SELECT * FROM customer_profile;"
 docker exec pg-lab-standby psql -U postgres -c "SELECT * FROM customer_profile;"
 # 1 | Delhi
 docker exec pg-lab-standby psql -U postgres -c "SELECT pg_wal_replay_resume();"
+docker exec pg-lab-standby psql -U postgres -c "SELECT * FROM customer_profile;"
+# 1 | Bengaluru
 ```
 
-The standby replay was explicitly paused and resumed. The primary accepted the update while the standby read still returned the older city. A final read after resume was not yet supplied.
+The standby replay was explicitly paused and resumed. The primary accepted the update while the standby read still returned the older city. The final standby read after replay resumed returned `1 | Bengaluru`, confirming convergence in this run.
 
 Earlier in this lab synchronous standby configuration was instructed and the learner observed waiting ACK during standby outage and success following recovery. The exact sync_state and flush/replay LSN during this particular stale-read experiment were not captured, so durable receipt on the secondary is not independently verified here.
 
