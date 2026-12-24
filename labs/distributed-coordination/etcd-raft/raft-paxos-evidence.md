@@ -25,7 +25,7 @@ Inspect effective startup settings and election messages in PowerShell:
 docker compose logs --no-color etcd-a etcd-b etcd-c | Select-String 'heartbeat-interval|election-timeout|became leader|became candidate|elected leader'
 ```
 
-See [etcd tuning](https://etcd.io/docs/v3.5/tuning/). In our evidence we observed terms 2, 3 and 4; exact heartbeat and election durations were not captured.
+See [etcd tuning](https://etcd.io/docs/v3.5/tuning/). In our evidence we observed terms 2, 3 and 4. The later [actual timestamped timer and vote log evidence](raft-timer-log-evidence.md) confirms 100ms heartbeat interval, 1s base election timeout, PreVote enabled, and observed vote-phase durations; exact countdown and last-heartbeat timestamp remain unavailable. See the [measured evidence diagram](assets/raft-observed-timers.svg).
 
 ## Actual lab: December 24, 2026
 
@@ -59,7 +59,7 @@ etcdctl --endpoints=http://etcd-c:2379 get /warfare/order/1
 /warfare/order/1
 CONFIRMED
 ```
-The attempted SHIPPED write's response was not supplied. Final value was CONFIRMED; do not invent a timeout measurement. Vote RPCs, exact log entries and network partition were not captured. The diagram's election votes are a teaching illustration consistent with Raft, not observed packets.
+The attempted SHIPPED write's response was not supplied. Final value was CONFIRMED; do not invent a timeout measurement. The subsequent [Raft timer log evidence](raft-timer-log-evidence.md) captures vote responses and pre-vote events. Exact log entries and network partition were not captured; the protocol diagram remains illustrative.
 
 ## Paxos: what changes?
 
