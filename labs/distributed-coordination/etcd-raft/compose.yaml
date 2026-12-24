@@ -1,0 +1,46 @@
+name: warfare-etcd-raft
+
+x-etcd-env: &etcd-env
+  ETCD_DATA_DIR: /etcd-data
+  ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
+  ETCD_LISTEN_PEER_URLS: http://0.0.0.0:2380
+  ETCD_INITIAL_CLUSTER: "etcd-a=http://etcd-a:2380,etcd-b=http://etcd-b:2380,etcd-c=http://etcd-c:2380"
+  ETCD_INITIAL_CLUSTER_STATE: new
+  ETCD_INITIAL_CLUSTER_TOKEN: warfare-raft-lab
+
+services:
+  etcd-a:
+    image: quay.io/coreos/etcd:v3.5.21
+    entrypoint: ["/usr/local/bin/etcd"]
+    environment:
+      <<: *etcd-env
+      ETCD_NAME: etcd-a
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd-a:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd-a:2380
+    volumes:
+      - etcd-a-data:/etcd-data
+  etcd-b:
+    image: quay.io/coreos/etcd:v3.5.21
+    entrypoint: ["/usr/local/bin/etcd"]
+    environment:
+      <<: *etcd-env
+      ETCD_NAME: etcd-b
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd-b:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd-b:2380
+    volumes:
+      - etcd-b-data:/etcd-data
+  etcd-c:
+    image: quay.io/coreos/etcd:v3.5.21
+    entrypoint: ["/usr/local/bin/etcd"]
+    environment:
+      <<: *etcd-env
+      ETCD_NAME: etcd-c
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd-c:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd-c:2380
+    volumes:
+      - etcd-c-data:/etcd-data
+
+volumes:
+  etcd-a-data:
+  etcd-b-data:
+  etcd-c-data:
