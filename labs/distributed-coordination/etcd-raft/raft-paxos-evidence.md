@@ -14,6 +14,19 @@ A distributed coordination store must not lose previously committed decisions du
 5. The leader applies the committed operation and responds; followers subsequently learn the commit index and apply entries.
 6. Without majority, no new entry can commit. Old leaders may temporarily believe they are leaders; they cannot commit conflicting entries without a majority. External writes require fencing.
 
+## Term and timers — visualize the election
+
+![Raft term and election timers](assets/raft-term-timers.svg)
+
+A term is a logical election epoch, not a wall-clock duration or revision. A leader sends regular heartbeats (etcd default interval 100 ms); followers reset their election timer upon valid leader communication. The base election timeout defaults to 1000 ms in etcd 3.5; actual election deadlines are randomized. If C times out first, it may seek election in a higher term, vote for itself, and collect a majority (etcd may use pre-vote first). A's later timer can be reset by C's successful election/heartbeats. The illustrated 1200/1600 ms deadlines are examples, not measured values. Election timing depends on network, storage, scheduling and configuration.
+
+Inspect effective startup settings and election messages in PowerShell:
+```powershell
+docker compose logs --no-color etcd-a etcd-b etcd-c | Select-String 'heartbeat-interval|election-timeout|became leader|became candidate|elected leader'
+```
+
+See [etcd tuning](https://etcd.io/docs/v3.5/tuning/). In our evidence we observed terms 2, 3 and 4; exact heartbeat and election durations were not captured.
+
 ## Actual lab: December 24, 2026
 
 etcd version 3.5.21; three voting members, no learners. [Reproduce the lab](README.md).
