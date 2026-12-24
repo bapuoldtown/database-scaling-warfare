@@ -66,7 +66,7 @@ C stepped down and lost leadership at 01:31:14.815246, term 3. First pre-electio
 01:31:16.314797 C became pre-candidate at term 3
 01:31:17.813367 C is starting a new election at term 3
 01:31:17.813435 C became pre-candidate at term 3
-... 78 more intermediate attempts omitted ...
+... intermediate attempts omitted ...
 01:33:17.804398 C is starting a new election at term 3
 01:33:17.804477 C became pre-candidate at term 3
 ```
