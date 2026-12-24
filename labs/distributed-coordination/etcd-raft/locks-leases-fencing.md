@@ -67,5 +67,38 @@ Expected UPDATE 1, UPDATE 0, final owner B with tokenB > tokenA. Release B with 
 - Leases balance recovery time against false expirations. Use bounded retries and idempotent operations; monitor lock wait, lease failures and stale-write rejections.
 - Do not reset the protected resource's token in production. The reset above only initializes the isolated lab table.
 
-Fencing experiment evidence pending; do not treat expected results as observed.
+## Actual fencing evidence — 24 December 2026
+
+Learner captured actual lock-key creation revisions from etcd:
+```text
+Token A: 8 | Token B: 12
+```
+
+PostgreSQL atomic conditional update for B (actual command and result):
+```sql
+UPDATE fencing_lab SET last_token=12, processed_by='Worker B'
+WHERE id=1 AND last_token < 12;
+-- UPDATE 1
+```
+
+Delayed A write:
+```sql
+UPDATE fencing_lab SET last_token=8, processed_by='STALE Worker A'
+WHERE id=1 AND last_token < 8;
+-- UPDATE 0
+```
+
+Final actual SELECT:
+```text
+ id | last_token | processed_by
+----+------------+--------------
+  1 |         12 | Worker B
+(1 row)
+```
+
+![Fencing token evidence](assets/fencing-token-evidence.svg)
+
+B's token 12 superseded A's token 8; once token 12 was recorded, the stale token 8 changed zero rows. A's original UPDATE response was not supplied. This is an actual stale-request rejection after handover, not a measured lease-expiration or process-pause experiment. Token advances need not be consecutive; revisions are global to the etcd keyspace. No proof of external side-effect fencing is claimed.
+
+Fencing experiment complete for interview scope; actual stale write rejected.
 Reference: [etcd data model](https://etcd.io/docs/v3.5/learning/data_model/).
