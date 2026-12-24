@@ -155,7 +155,7 @@ Retains named volumes. Only if you explicitly want to delete this lab's data, us
 
 ## Evidence status
 
-Lab setup and procedure prepared; not executed yet on learner's laptop. Expected outcomes are hypotheses to verify using actual command outputs. Record cluster status, consistency errors, hints, repair logs and timestamp query before marking hands-on complete.
+**Executed 24 December 2026:** [actual terminal evidence and results](evidence-2026-12-24.md). Three-node RF=3, QUORUM availability, ALL failure with one node down, blocking read mismatch and successful full repair observed. Hinted delivery, two-down ONE/QUORUM and LWW timestamp experiment remain unverified/deferred. Chapter supplement closed for interview scope.
 
 ## References
 
