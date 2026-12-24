@@ -56,6 +56,6 @@ docker compose down
 
 Volumes retained. Delete only this isolated lab's volumes if intentionally resetting with `docker compose down -v`.
 
-Evidence status: lab prepared, learner execution pending. Expected observations must be tested before marking successful.
+Evidence status: [Actual Raft election results, protocol diagrams and Paxos comparison](raft-paxos-evidence.md). Leader failover B → C, successful writes and final convergence observed. Quorum-loss write response not captured; network partition and Paxos are conceptual scenarios.
 
 References: [clustering](https://etcd.io/docs/v3.5/op-guide/clustering/), [endpoint status](https://etcd.io/docs/v3.5/tutorials/how-to-check-cluster-status/).
