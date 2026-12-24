@@ -82,6 +82,10 @@ Multi-Paxos extends the mechanism to multiple log slots with a stable leader/bal
 | Log freshness voting and commit restrictions | Previously accepted value adoption |
 | etcd | DynamoDB replication groups as described in the 2022 paper |
 
+## Actual Paxos application
+
+[Real Cassandra LWT booking experiment](cassandra-paxos-lwt-evidence.md): Customer A applied=True, Customer B applied=False on the same fresh seat through distinct coordinators. Sequential evidence; protocol internals not traced.
+
 ## Interview takeaways
 
 - For fixed 3 voters, quorum remains 2 even when two fail. Membership reconfiguration is a separate consensus operation.
