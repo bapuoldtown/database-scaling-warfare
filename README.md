@@ -25,6 +25,10 @@ Start with a single PostgreSQL instance, understand its behavior, then evolve de
 | 11 | Failure detection, gossip, anti-entropy and repair | Planned |
 | 12 | Production-scale and multi-region architecture | Planned |
 
+## Latest learning milestone
+
+[Chapter 9 — Distributed transactions, logical clocks and recovery](labs/distributed-transactions/README.md): core hands-on labs closed on 26 December 2026. Actual evidence and limitations are linked there, together with proposed flagship integration work. The table above is the original mission roadmap, not the current completion tracker.
+
 ## Working method
 
 1. State the problem and hypothesis.
