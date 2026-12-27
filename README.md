@@ -29,6 +29,10 @@ Start with a single PostgreSQL instance, understand its behavior, then evolve de
 
 [Chapter 9 — Distributed transactions, logical clocks and recovery](labs/distributed-transactions/README.md): core hands-on labs closed on 26 December 2026. Actual evidence and limitations are linked there, together with proposed flagship integration work. The table above is the original mission roadmap, not the current completion tracker.
 
+## Visual revision playbook
+
+[Download the animated PowerPoint](docs/revision/Database_Warfare_Animated_Revision.pptx) — 27 editable slides covering 21 visual lessons, from single-node storage and scaling through sharding, consistency, coordination, distributed transactions, and reconciliation. Open in PowerPoint Slide Show mode to see the staged reveals and fade transitions. Lab results are workload-specific; the deck is a revision companion, not a replacement for the detailed evidence.
+
 ## Working method
 
 1. State the problem and hypothesis.
