@@ -39,9 +39,9 @@ Start with the measured bottleneck, then choose the smallest architectural chang
 
 ### Scaling reads
 
-![Scaling reads decision diagram: query optimization, replica routing, caching and sharding](docs/revision/scaling-reads.svg)
+![Scaling reads quick reference: when to scale, consistency requirements, and the three-stage progression](docs/revision/scaling-reads.svg)
 
-**Our lab evidence:** A selective PostgreSQL lookup improved from approximately 29 ms to 0.05–0.09 ms after indexing. The LSN-routing lab demonstrated why a replica must catch up before it can satisfy a read-after-write requirement.
+[Source — Scaling Reads quick reference](https://www.hellointerview.com/learn/system-design/patterns/scaling-reads/quick-reference). This illustration paraphrases only the publicly accessible decision and progression sections; the remaining sections require Premium access.
 
 ### Scaling writes
 
@@ -49,7 +49,7 @@ Start with the measured bottleneck, then choose the smallest architectural chang
 
 **Our lab evidence:** Group commit throughput increased from approximately 357 to 1,990 TPS with concurrent clients; striped counters increased throughput from approximately 357 to 3,333 TPS in our 50-client experiment. Adding a fourth shard with 100 virtual nodes remapped 23.06% of the test keys. These measurements are workload-specific.
 
-The diagrams are original Database Warfare revision illustrations, based on our learning and experiments. The external quick references below provide complementary reading.
+The read illustration summarizes the linked public preview; the write illustration and its measurements come from our own labs.
 
 ## Recommended external quick references
 
