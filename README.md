@@ -39,28 +39,13 @@ Start with the measured bottleneck, then choose the smallest architectural chang
 
 ### Scaling reads
 
-![Scaling reads quick reference: when to scale, consistency requirements, and the three-stage progression](docs/revision/scaling-reads.svg)
-
-[Source — Scaling Reads quick reference](https://www.hellointerview.com/learn/system-design/patterns/scaling-reads/quick-reference). This illustration paraphrases only the publicly accessible decision and progression sections; the remaining sections require Premium access.
+A comprehensive visual cheat sheet will be added after the supplied material has been reviewed.
 
 ### Scaling writes
 
 ![Scaling writes decision diagram: batching, bounded concurrency, hot-row mitigation and sharding](docs/revision/scaling-writes.svg)
 
 **Our lab evidence:** Group commit throughput increased from approximately 357 to 1,990 TPS with concurrent clients; striped counters increased throughput from approximately 357 to 3,333 TPS in our 50-client experiment. Adding a fourth shard with 100 virtual nodes remapped 23.06% of the test keys. These measurements are workload-specific.
-
-The read illustration summarizes the linked public preview; the write illustration and its measurements come from our own labs.
-
-## Recommended external quick references
-
-These Hello Interview guides are excellent companions for system design revision. Our repository complements them with original explanations, executable labs, measured results, and failure scenarios.
-
-| Reference | Use it to revise |
-| --- | --- |
-| [Scaling Reads — Hello Interview](https://www.hellointerview.com/learn/system-design/patterns/scaling-reads/quick-reference) | Indexes, read replicas, caching, cache invalidation, hot keys and stampedes. |
-| [Scaling Writes — Hello Interview](https://www.hellointerview.com/learn/system-design/patterns/scaling-writes/quick-reference) | Capacity planning, partitioning, routing, batching, burst handling and hot-key mitigation. |
-
-**Revision approach:** Identify the bottleneck, choose the simplest appropriate strategy, explain the cost and correctness tradeoffs, then reproduce the behavior in our labs. The linked resources are maintained by Hello Interview; some content requires Premium access.
 
 ## Working method
 
