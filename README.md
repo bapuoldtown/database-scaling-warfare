@@ -33,6 +33,17 @@ Start with a single PostgreSQL instance, understand its behavior, then evolve de
 
 [Download the animated PowerPoint](docs/revision/Database_Warfare_Animated_Revision.pptx) — 27 editable slides covering 21 visual lessons, from single-node storage and scaling through sharding, consistency, coordination, distributed transactions, and reconciliation. Open in PowerPoint Slide Show mode to see the staged reveals and fade transitions. Lab results are workload-specific; the deck is a revision companion, not a replacement for the detailed evidence.
 
+## Recommended external quick references
+
+These Hello Interview guides are excellent companions for system design revision. Our repository complements them with original explanations, executable labs, measured results, and failure scenarios.
+
+| Reference | Use it to revise |
+| --- | --- |
+| [Scaling Reads — Hello Interview](https://www.hellointerview.com/learn/system-design/patterns/scaling-reads/quick-reference) | Indexes, read replicas, caching, cache invalidation, hot keys and stampedes. |
+| [Scaling Writes — Hello Interview](https://www.hellointerview.com/learn/system-design/patterns/scaling-writes/quick-reference) | Capacity planning, partitioning, routing, batching, burst handling and hot-key mitigation. |
+
+**Revision approach:** Identify the bottleneck, choose the simplest appropriate strategy, explain the cost and correctness tradeoffs, then reproduce the behavior in our labs. The linked resources are maintained by Hello Interview; some content requires Premium access.
+
 ## Working method
 
 1. State the problem and hypothesis.
