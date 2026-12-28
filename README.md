@@ -33,6 +33,24 @@ Start with a single PostgreSQL instance, understand its behavior, then evolve de
 
 [Download the animated PowerPoint](docs/revision/Database_Warfare_Animated_Revision.pptx) — 27 editable slides covering 21 visual lessons, from single-node storage and scaling through sharding, consistency, coordination, distributed transactions, and reconciliation. Open in PowerPoint Slide Show mode to see the staged reveals and fade transitions. Lab results are workload-specific; the deck is a revision companion, not a replacement for the detailed evidence.
 
+## Visual cheat sheets: scaling reads and writes
+
+Start with the measured bottleneck, then choose the smallest architectural change that satisfies the latency, capacity and correctness requirements.
+
+### Scaling reads
+
+![Scaling reads decision diagram: query optimization, replica routing, caching and sharding](docs/revision/scaling-reads.svg)
+
+**Our lab evidence:** A selective PostgreSQL lookup improved from approximately 29 ms to 0.05–0.09 ms after indexing. The LSN-routing lab demonstrated why a replica must catch up before it can satisfy a read-after-write requirement.
+
+### Scaling writes
+
+![Scaling writes decision diagram: batching, bounded concurrency, hot-row mitigation and sharding](docs/revision/scaling-writes.svg)
+
+**Our lab evidence:** Group commit throughput increased from approximately 357 to 1,990 TPS with concurrent clients; striped counters increased throughput from approximately 357 to 3,333 TPS in our 50-client experiment. Adding a fourth shard with 100 virtual nodes remapped 23.06% of the test keys. These measurements are workload-specific.
+
+The diagrams are original Database Warfare revision illustrations, based on our learning and experiments. The external quick references below provide complementary reading.
+
 ## Recommended external quick references
 
 These Hello Interview guides are excellent companions for system design revision. Our repository complements them with original explanations, executable labs, measured results, and failure scenarios.
